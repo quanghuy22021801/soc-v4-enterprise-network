@@ -1,0 +1,39 @@
+ingress_interface,action,protocol,source,destination,destination_port,evidence_status,purpose
+ADMIN,Pass,TCP,ADMIN_PC,ADMIN address,443,OBSERVED E14,pfSense WebGUI
+ADMIN,Pass,TCP,ADMIN_PC,ADMIN address,22,OBSERVED E14; review,pfSense SSH if needed
+ADMIN,Pass,TCP,ADMIN_PC,SIEM_SERVER,SIEM_ADMIN_PORTS,OBSERVED E14,SIEM management and Indexer
+ADMIN,Pass,TCP,ADMIN_PC,PAM_SERVER,443,OBSERVED E14,PAM HTTPS
+ADMIN,Pass,TCP,ADMIN_PC,PAM_SERVER,22,OBSERVED E14,PAM maintenance
+ADMIN,Pass,TCP,ADMIN_PC,LINUX_ASSETS,22,OBSERVED E14; verify alias,Linux maintenance exception
+APP_SERVER,Pass,TCP/UDP,APP_SERVER net,APP_SERVER address,53,OBSERVED E13,DNS
+APP_SERVER,Pass,UDP,APP_SERVER net,APP_SERVER address,123,OBSERVED E13,NTP if service active
+APP_SERVER,Pass,TCP,LINUX_ASSETS,SIEM_SERVER,1514,OBSERVED E13,Wazuh agent
+APP_SERVER,Pass,TCP,APP_SERVER net,!PRIVATE_NETS,WEB_PORTS,OBSERVED E13,Updates/web egress
+USER,Pass,TCP/UDP,USER net,USER address,53,PLANNED; capture outstanding,DNS
+USER,Pass,UDP,USER net,USER address,123,PLANNED; capture outstanding,NTP if service active
+USER,Pass,TCP,WINDOWS_ASSETS,SIEM_SERVER,1514,PLANNED; capture outstanding,Wazuh agent
+USER,Pass,TCP,USER net,!PRIVATE_NETS,WEB_PORTS,PLANNED; capture outstanding,Updates/web egress
+SOC,Pass,TCP/UDP,SIEM_SERVER,SOC address,53,PLANNED,DNS
+SOC,Pass,UDP,SIEM_SERVER,SOC address,123,PLANNED,NTP if service active
+SOC,Pass,TCP,SIEM_SERVER,!PRIVATE_NETS,WEB_PORTS,PLANNED,Updates/web egress
+SEC_TEST,Pass,TCP/UDP,SEC_TEST_HOST,SEC_TEST address,53,OBSERVED E19,DNS
+SEC_TEST,Pass,UDP,SEC_TEST_HOST,SEC_TEST address,123,OBSERVED E19,NTP if service active
+SEC_TEST,Pass,TCP,SEC_TEST_HOST,!PRIVATE_NETS,WEB_PORTS,OBSERVED E19,Updates/web egress
+PAM_MGMT,Pass,TCP,PAM_SERVER,LINUX_ASSETS,22,OBSERVED E18; verify aliases,SSH/SFTP
+PAM_MGMT,Pass,TCP,PAM_SERVER,WINDOWS_ASSETS,3389,OBSERVED E18; verify aliases,RDP
+PAM_MGMT,Pass,TCP,PAM_SERVER,WINDOWS_ASSETS,22,OBSERVED E18; verify aliases,SSH automation
+PAM_MGMT,Pass,TCP/UDP,PAM_SERVER,PAM_MGMT address,53,OBSERVED E18,DNS
+PAM_MGMT,Pass,UDP,PAM_SERVER,Any,123,OBSERVED E18; review,NTP; narrow later
+PAM_MGMT,Pass,TCP,PAM_SERVER,!PRIVATE_NETS,WEB_PORTS,OBSERVED E18,Updates
+SEC_TEST,Block,IPv4 any,SEC_TEST net,PAM_SERVER,Any,OBSERVED E19,Explicit unauthorized PAM access block
+SEC_TEST,Pass,TCP,SEC_TEST_HOST,LINUX_ASSETS,22,TARGET; E19 old IP + TCP any,CASE01 test only
+SEC_TEST,Block,TCP,SEC_TEST_HOST,WINDOWS_ASSETS,3389,TARGET; E19 old IP,CASE02 containment
+SEC_TEST,Pass,TCP,SEC_TEST_HOST,WINDOWS_ASSETS,3389,TARGET; E19 old IP; below block,CASE02 authorized test only
+USER,Block,TCP,WINDOWS_ASSETS,SEC_TEST_HOST,8080,TARGET; relocate old LAN rule,CASE02 containment
+USER,Pass,TCP,WINDOWS_ASSETS,SEC_TEST_HOST,8080,TARGET; test only,CASE02 authorized HTTP transfer
+SEC_TEST,Pass,TCP,SEC_TEST_HOST,LINUX_ASSETS,8088,TARGET; on demand,CASE03 scoped test
+SEC_TEST,Pass,TCP,SEC_TEST_HOST,LINUX_ASSETS,61626,TARGET; on demand,CASE04 scoped test
+SEC_TEST,Pass,TCP,SEC_TEST_HOST,LINUX_ASSETS,8081,TARGET; on demand,CASE05 baseline scoped test
+PAM_MGMT,Pass,Verified transport,PAM_SERVER,SIEM_SERVER,TBD,PLANNED N11,PAM log forwarding; choose supported receiver
+APP_SERVER/USER,Pass,TCP,Approved asset,SIEM_SERVER,1515,ON DEMAND,Enrollment only if required
+All internal,Block implicit,Any,Unmatched source,Unmatched destination,Any,TARGET; SOC legacy defaults pending,Default deny

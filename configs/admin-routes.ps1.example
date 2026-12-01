@@ -1,0 +1,7 @@
+# Run as Administrator; verify interface index and existing routes first.
+# Baseline: VMnet11 index 12, ADMIN 192.168.210.1, existing PAM route.
+route -p add 10.10.10.0 mask 255.255.255.0 192.168.210.254 metric 1 if 12
+route -p add 10.10.20.0 mask 255.255.255.0 192.168.210.254 metric 1 if 12
+route -p add 10.10.30.0 mask 255.255.255.0 192.168.210.254 metric 1 if 12
+route -p add 10.10.50.0 mask 255.255.255.0 192.168.210.254 metric 1 if 12
+route print -4

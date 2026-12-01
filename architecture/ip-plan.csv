@@ -1,0 +1,8 @@
+zone,logical_vlan_id,network,gateway,asset,old_ip,v4_ip,address_state
+WAN,,192.168.109.0/24,VMware DHCP,pfSense WAN,DHCP,DHCP,Keep
+SOC,10,10.10.10.0/24,10.10.10.254,Wazuh,10.10.10.10,10.10.10.10,Observed after
+SEC_TEST,20,10.10.20.0/24,10.10.20.1,Kali,10.10.20.40,10.10.20.40,Observed
+APP_SERVER,30,10.10.30.0/24,10.10.30.1,Ubuntu,10.10.10.20,10.10.30.20,Observed
+PAM_MGMT,40,10.10.40.0/24,10.10.40.1,JumpServer,10.10.40.10,10.10.40.10,Retained; final guest output pending
+USER,50,10.10.50.0/24,10.10.50.1,Windows,10.10.10.30,10.10.50.30,Observed
+ADMIN,210,192.168.210.0/24,192.168.210.254,Physical host,192.168.210.1,192.168.210.1,Observed

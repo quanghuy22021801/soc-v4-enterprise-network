@@ -1,0 +1,32 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="#ffffff", pad=0.25, nodesep=0.32, ranksep=0.65, fontname="DejaVu Sans", label="SOC V4  |  Target network architecture", labelloc=t, fontsize=20, fontcolor="#142b43"];
+ node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, color="#a4b8cb", fillcolor="#f0f5fa", fontcolor="#142b43", margin="0.18,0.12"];
+ edge [color="#637e98", arrowsize=0.6];
+ Internet [label="Internet"];
+ WAN [label="VMnet8  |  VMware NAT
+192.168.109.0/24  •  DHCP", fillcolor="#e9edf2"];
+ FW [label="FW-01  |  pfSense
+Central routing • firewall • WAN NAT
+7 interfaces", fillcolor="#173e5d", fontcolor="white", color="#173e5d", fontsize=14];
+ Internet -> WAN -> FW [dir=both];
+ SOC [label="SOC  |  10.10.10.0/24
+GW .254
+Wazuh  10.10.10.10", fillcolor="#eee9fb", color="#9c8ac9"];
+ TEST [label="SEC_TEST  |  10.10.20.0/24
+GW .1
+Kali  10.10.20.40", fillcolor="#fff3df", color="#c3a46c"];
+ APP [label="APP_SERVER  |  10.10.30.0/24
+GW .1
+Ubuntu  10.10.30.20", fillcolor="#e3f3ed", color="#77a997"];
+ PAM [label="PAM_MGMT  |  10.10.40.0/24
+GW .1
+JumpServer  10.10.40.10", fillcolor="#e3f3ed", color="#77a997"];
+ USER [label="USER  |  10.10.50.0/24
+GW .1
+Windows  10.10.50.30"];
+ ADMIN [label="ADMIN  |  192.168.210.0/24
+GW .254
+Physical host  192.168.210.1"];
+ {rank=same; SOC; TEST; APP; PAM; USER; ADMIN;}
+ FW -> {SOC TEST APP PAM USER ADMIN} [dir=both];
+ }

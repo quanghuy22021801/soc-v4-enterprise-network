@@ -1,0 +1,28 @@
+test_id,test,expected,checkpoint_status,evidence_or_next_capture
+NET-01,VMnet isolation and WAN NAT,Named internal zones; WAN automatic NAT,OBSERVED configuration,E02 E03
+NET-02,Full pfSense assignments and connected routes,Seven interfaces and six internal routes,REPORTED; partial screenshot,E16; capture full list
+NET-03,ADMIN persistent routes,All five lab routes via 192.168.210.254,PENDING final capture,Baseline transcript only
+NET-04,Wazuh routing DNS HTTPS,Only SOC gateway; external HTTPS response,OBSERVED transcript,observations.md
+NET-05,Ubuntu new IP and route,10.10.30.20/24 via 10.10.30.1,OBSERVED configuration,E12
+NET-06,Ubuntu SSH and HTTPS after VMnet fix,New SSH and external HTTPS success,REPORTED,E15 debug; capture fresh success
+NET-07,Windows new IP and DNS,10.10.50.30 via 10.10.50.1; DNS response,OBSERVED configuration,E17
+NET-08,Windows old routes removed; HTTPS,No old next-hop; HTTPS True,PENDING,New route table and TCP test
+NET-09,JumpServer retained single uplink,10.10.40.10 via 10.10.40.1,PENDING guest output,E18 firewall only
+NET-10,Kali DNS and Internet after fix,Resolver response and HTTPS,REPORTED,E20 debug; fresh capture
+NET-11,Final aliases and default deny,No stale active flows or default allow,PENDING,Final SOC USER SEC_TEST rules and aliases
+NET-12,Negative USER direct SSH,TCP 22 blocked; PAM allowed separately,PENDING,Firewall state and test
+SOC-01,Agent communication,Existing agents Active and fresh events,PENDING,Agent list + real event
+SOC-02,Indexer Dashboard and Collector,Healthy services and configured API/tunnel connectivity,PENDING,Services + collector doctor
+SOC-03,CASE01 cross-zone SSH telemetry,Expected existing rule evidence,PENDING,Fresh V4 logs
+SOC-04,CASE02 Windows telemetry + containment,Existing detections and scoped block,PENDING,Fresh V4 logs
+SOC-05,CASE03 application telemetry,Web flow and intended rules,PENDING,Fresh V4 logs
+SOC-06,CASE04 multi-source case,Fresh correlation and analyst evidence,PENDING,Fresh V4 logs
+SOC-07,CASE05 Apache baseline,HTTP response and verify rule 100524 separately,PENDING,Baseline + independent log validation
+SOC-08,RADIUS authentication,Authorized authentication and expected reject,PENDING,RADIUS logs/PCAP
+SOC-09,Suricata visibility,Correct live or offline capture scope,PENDING,Sensor config and EVE or offline evidence
+AI-01,M1-M4/AI workflow,"Fresh event through collection, correlation, triage and review",PENDING,Doctor and fresh case
+PAM-01,PAM SSH RDP SFTP,New asset address; existing access policy,PENDING,Live SSH/RDP and audit
+PAM-02,PAM restrictions,ACL and command rejection retained,PENDING,Fresh PAM audit
+LOG-01,Existing pfSense log path,Fresh event with correct IP and time,PENDING V4 retest,Raw log and alert if applicable
+LOG-02,JumpServer log receiver,Fresh supported PAM audit event arrives,PENDING,Receiver raw sample
+LOG-03,PAM Wazuh rules,"Confirmed event schema, positive and negative controls",PENDING,logtest and live alerts

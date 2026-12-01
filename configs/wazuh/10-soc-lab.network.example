@@ -1,0 +1,10 @@
+[Match]
+MACAddress=REPLACE_WITH_SOC_NIC_MAC
+
+[Network]
+Address=10.10.10.10/24
+Gateway=10.10.10.254
+DNS=10.10.10.254
+DHCP=no
+LinkLocalAddressing=no
+IPv6AcceptRA=no
